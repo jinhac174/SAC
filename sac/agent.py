@@ -1,7 +1,7 @@
 import torch
 import torch.nn.functional as F
-from networks import QNetwork, VNetwork
-from policy import Actor
+from sac.networks import QNetwork, VNetwork
+from sac.policy import Actor
 
 class Agent:
     def __init__(self, device, s_dim, a_dim, hidden_dim=256, lr=3e-4, gamma=0.99, tau=0.005, alpha=0.2):
