@@ -4,7 +4,7 @@ from sac.networks import QNetwork, VNetwork
 from sac.policy import Actor
 
 class Agent:
-    def __init__(self, device, s_dim, a_dim, hidden_dim=256, lr=3e-4, gamma=0.99, tau=0.005, alpha=0.2):
+    def __init__(self, device, s_dim, a_dim, hidden_dim, lr, gamma, tau, alpha):
         self.device = device
         self.gamma  = gamma
         self.tau    = tau
@@ -58,6 +58,10 @@ class Agent:
             v_target.mul_(1.0 - self.tau)
             v_target.add_(self.tau * v)
 
+    @torch.no_grad()
+    def hard_v_target_update(self):
+        self.v_target.load_state_dict(self.v.state_dict())
+
     def pi_update(self, s):
         for p in self.q1.parameters(): p.requires_grad_(False)
         for p in self.q2.parameters(): p.requires_grad_(False)
@@ -84,4 +88,3 @@ class Agent:
         self.q_update(s, a, r, s_prime, done)
         self.v_update(s)
         self.pi_update(s)
-        self.soft_v_target_update()

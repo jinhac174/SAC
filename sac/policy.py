@@ -4,7 +4,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 class Actor(nn.Module):
-    def __init__(self, s_dim, a_dim, hidden_dim=256, log_std_min=-20.0, log_std_max=2.0):
+    def __init__(self, s_dim, a_dim, hidden_dim, log_std_min=-20.0, log_std_max=2.0):
         super().__init__()
         self.s_dim       = s_dim
         self.a_dim       = a_dim

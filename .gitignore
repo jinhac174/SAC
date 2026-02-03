@@ -21,6 +21,8 @@ logs/
 videos/
 checkpoints/
 *.log
+slurm_logs/
+slurm_job/
 
 # OS / editor
 .DS_Store
